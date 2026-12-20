@@ -71,9 +71,12 @@ func TestIsDangerous(t *testing.T) {
 	danger := []string{"rm -rf /tmp/x", "rm -r dir", "git push --force", "git push origin main -f",
 		"git reset --hard HEAD~1", "git clean -fd", "DROP TABLE users;", "drop database x",
 		"TRUNCATE TABLE t;", "DELETE FROM t WHERE id=1;", "docker system prune -a",
-		"kubectl delete pod x", "docker compose down -v"}
+		"kubectl delete pod x", "docker compose down -v",
+		"db.users.drop()", "db.dropDatabase()", "db.users.deleteMany({})", "db.users.updateMany({}, {$set: {a: 1}})",
+		"mongorestore --drop backup/"}
 	safe := []string{"git push", "git reset --soft HEAD~1", "rm file.txt", "docker ps -a",
-		"SELECT * FROM t", "git commit --amend", "docker compose down", "terraform plan"}
+		"SELECT * FROM t", "git commit --amend", "docker compose down", "terraform plan",
+		"db.users.find({})", "db.users.updateOne({_id: 1}, {$set: {a: 1}})", "mongorestore backup/", "mvn clean package"}
 	for _, c := range danger {
 		if !isDangerous(c) {
 			t.Errorf("debería ser peligroso: %q", c)

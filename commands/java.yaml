@@ -1,0 +1,47 @@
+tech: java
+commands:
+  - cmd: java -version
+    desc: Ver qué versión de Java está activa
+    tags: [version, jdk]
+  - cmd: javac Main.java && java Main
+    desc: Compilar y ejecutar un archivo Java suelto
+    tags: [compilar, ejecutar]
+  - cmd: java Main.java
+    desc: Ejecutar un archivo Java directamente sin compilar antes (Java 11+)
+    tags: [ejecutar, script]
+  - cmd: mvn clean package
+    desc: Compilar, pasar los tests y generar el .jar con Maven
+    tags: [maven, build, compilar, jar]
+  - cmd: mvn clean package -DskipTests
+    desc: Generar el .jar con Maven sin ejecutar los tests
+    tags: [maven, build, jar]
+  - cmd: mvn test -Dtest=MiClaseTest
+    desc: Ejecutar solo una clase de tests con Maven
+    tags: [maven, tests]
+  - cmd: mvn dependency:tree
+    desc: Ver el árbol de dependencias del proyecto Maven
+    tags: [maven, dependencias]
+  - cmd: mvn spring-boot:run
+    desc: Arrancar una aplicación Spring Boot con Maven
+    tags: [maven, spring, arrancar]
+  - cmd: ./gradlew build
+    desc: Compilar, testear y empaquetar con Gradle
+    tags: [gradle, build, compilar]
+  - cmd: ./gradlew bootRun
+    desc: Arrancar una aplicación Spring Boot con Gradle
+    tags: [gradle, spring, arrancar]
+  - cmd: ./gradlew test --tests "*MiClaseTest"
+    desc: Ejecutar solo una clase de tests con Gradle
+    tags: [gradle, tests]
+  - cmd: java -jar target/app.jar
+    desc: Ejecutar un .jar generado
+    tags: [ejecutar, jar]
+  - cmd: java -jar app.jar --spring.profiles.active=dev
+    desc: Ejecutar una app Spring Boot con un perfil concreto
+    tags: [spring, perfiles, configuracion]
+  - cmd: jps -l
+    desc: Listar los procesos Java en marcha con su PID
+    tags: [procesos, debug]
+  - cmd: jstack <pid>
+    desc: Ver qué está haciendo cada hilo de un proceso Java (bloqueos, cuelgues)
+    tags: [debug, hilos, rendimiento]

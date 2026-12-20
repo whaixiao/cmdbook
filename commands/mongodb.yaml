@@ -1,0 +1,72 @@
+tech: mongodb
+commands:
+  - cmd: mongosh "mongodb+srv://usuario@cluster.xxxxx.mongodb.net/mibd"
+    desc: Conectarse a un cluster de MongoDB Atlas (pedirá la contraseña)
+    tags: [conectar, atlas, mongosh]
+  - cmd: mongosh mongodb://localhost:27017/mibd
+    desc: Conectarse a una base de datos MongoDB local
+    tags: [conectar, local, mongosh]
+  - cmd: show dbs
+    desc: Listar las bases de datos (dentro de mongosh)
+    tags: [listar, mongosh]
+  - cmd: use mibd
+    desc: Cambiar a una base de datos (dentro de mongosh)
+    tags: [mongosh, cambiar]
+  - cmd: show collections
+    desc: Listar las colecciones de la base de datos actual
+    tags: [listar, colecciones, mongosh]
+  - cmd: >-
+      db.usuarios.find({ edad: { $gte: 18 } }).sort({ edad: -1 }).limit(10)
+    desc: Buscar documentos con filtro, ordenados y limitados
+    tags: [consultar, buscar, filtrar]
+  - cmd: >-
+      db.usuarios.findOne({ email: "a@b.com" })
+    desc: Buscar un único documento
+    tags: [consultar, buscar]
+  - cmd: >-
+      db.usuarios.countDocuments({ activo: true })
+    desc: Contar los documentos que cumplen un filtro
+    tags: [contar, consultar]
+  - cmd: >-
+      db.usuarios.insertOne({ nombre: "Ana", edad: 30 })
+    desc: Insertar un documento
+    tags: [insertar, crear]
+  - cmd: >-
+      db.usuarios.updateOne({ _id: ObjectId("...") }, { $set: { activo: false } })
+    desc: Modificar campos de un documento
+    tags: [modificar, actualizar]
+  - cmd: >-
+      db.usuarios.updateMany({}, { $set: { rol: "user" } })
+    desc: Añadir o cambiar un campo en todos los documentos
+    tags: [modificar, actualizar, migrar]
+  - cmd: >-
+      db.usuarios.deleteMany({ activo: false })
+    desc: Borrar todos los documentos que cumplen un filtro
+    tags: [borrar]
+  - cmd: >-
+      db.usuarios.createIndex({ email: 1 }, { unique: true })
+    desc: Crear un índice único para acelerar búsquedas y evitar duplicados
+    tags: [indices, rendimiento, unico]
+  - cmd: >-
+      db.usuarios.find({ email: "a@b.com" }).explain("executionStats")
+    desc: Ver si una consulta usa índice y cuánto tarda
+    tags: [rendimiento, indices, debug]
+  - cmd: >-
+      db.pedidos.aggregate([{ $match: { estado: "pagado" } }, { $group: { _id: "$cliente", total: { $sum: "$importe" } } }])
+    desc: Agrupar y sumar con una agregación
+    tags: [agregar, agrupar, consultar]
+  - cmd: db.usuarios.drop()
+    desc: Borrar una colección entera
+    tags: [borrar, colecciones]
+  - cmd: db.dropDatabase()
+    desc: Borrar la base de datos actual completa
+    tags: [borrar]
+  - cmd: mongodump --uri="mongodb://localhost:27017/mibd" --out=backup/
+    desc: Hacer una copia de seguridad de una base de datos
+    tags: [backup, copia, exportar]
+  - cmd: mongorestore --uri="mongodb://localhost:27017" backup/
+    desc: Restaurar una copia de seguridad hecha con mongodump
+    tags: [backup, restaurar, importar]
+  - cmd: mongoimport --uri="mongodb://localhost:27017/mibd" --collection=usuarios --file=datos.json --jsonArray
+    desc: Importar un array JSON a una colección
+    tags: [importar, json]

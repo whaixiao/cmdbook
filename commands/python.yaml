@@ -1,0 +1,53 @@
+tech: python
+commands:
+  - cmd: python -m venv .venv
+    desc: Crear un entorno virtual en la carpeta .venv
+    tags: [entorno, venv, crear]
+  - cmd: source .venv/bin/activate
+    desc: Activar el entorno virtual (Linux y macOS)
+    tags: [entorno, venv, activar]
+  - cmd: .venv\Scripts\activate
+    desc: Activar el entorno virtual (Windows)
+    tags: [entorno, venv, activar, windows]
+  - cmd: pip install -r requirements.txt
+    desc: Instalar las dependencias del proyecto
+    tags: [instalar, dependencias, pip]
+  - cmd: pip freeze > requirements.txt
+    desc: Guardar las dependencias instaladas en requirements.txt
+    tags: [dependencias, pip, guardar]
+  - cmd: pip install -e .
+    desc: Instalar tu propio paquete en modo editable
+    tags: [instalar, pip, desarrollo]
+  - cmd: pip list --outdated
+    desc: Ver qué paquetes tienen versión nueva
+    tags: [dependencias, actualizar, pip]
+  - cmd: uv venv && uv pip install -r requirements.txt
+    desc: Crear el entorno e instalar dependencias mucho más rápido con uv
+    tags: [uv, entorno, instalar]
+  - cmd: pytest -x -q
+    desc: Ejecutar los tests y parar en el primer fallo
+    tags: [tests, pytest]
+  - cmd: pytest -k "nombre"
+    desc: Ejecutar solo los tests cuyo nombre contiene un texto
+    tags: [tests, pytest, filtrar]
+  - cmd: pytest --cov=app
+    desc: Ejecutar los tests con informe de cobertura (necesita pytest-cov)
+    tags: [tests, cobertura]
+  - cmd: uvicorn app.main:app --reload
+    desc: Arrancar una API FastAPI con recarga automática
+    tags: [fastapi, arrancar, servidor]
+  - cmd: flask --app app run --debug
+    desc: Arrancar una app Flask en modo debug
+    tags: [flask, arrancar, servidor]
+  - cmd: python -m http.server 8000
+    desc: Servir la carpeta actual por HTTP en el puerto 8000
+    tags: [servidor, archivos]
+  - cmd: python -m json.tool datos.json
+    desc: Ver un JSON formateado y comprobar que es válido
+    tags: [json, formato]
+  - cmd: python -m pdb script.py
+    desc: Ejecutar un script con el depurador
+    tags: [debug, depurar]
+  - cmd: ruff check . --fix && ruff format .
+    desc: Revisar y formatear el código con Ruff
+    tags: [lint, formato, calidad]
