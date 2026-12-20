@@ -1,0 +1,42 @@
+tech: linux
+commands:
+  - cmd: find . -name "*.log" -mtime +7
+    desc: Buscar archivos .log modificados hace más de 7 días
+    tags: [buscar, archivos]
+  - cmd: grep -rn "texto" .
+    desc: Buscar un texto en todos los archivos con número de línea
+    tags: [buscar, texto]
+  - cmd: du -sh * | sort -h
+    desc: Ver qué ocupa cada carpeta, ordenado por tamaño
+    tags: [espacio, disco]
+  - cmd: df -h
+    desc: Ver el espacio libre de cada disco
+    tags: [espacio, disco]
+  - cmd: lsof -i :8080
+    desc: Ver qué proceso está usando el puerto 8080
+    tags: [puertos, procesos, red]
+  - cmd: kill -9 <pid>
+    desc: Matar un proceso a la fuerza
+    tags: [procesos, matar]
+  - cmd: tail -f /var/log/syslog
+    desc: Seguir un archivo de log en tiempo real
+    tags: [logs]
+  - cmd: tar -czf archivo.tar.gz carpeta/
+    desc: Comprimir una carpeta en .tar.gz
+    tags: [comprimir]
+  - cmd: tar -xzf archivo.tar.gz
+    desc: Descomprimir un .tar.gz
+    tags: [descomprimir]
+  - cmd: chmod +x script.sh
+    desc: Dar permiso de ejecución a un script
+    tags: [permisos]
+  - cmd: ssh-keygen -t ed25519 -C "comentario"
+    desc: Generar una clave SSH nueva
+    tags: [ssh, claves]
+  - cmd: rm -rf carpeta/
+    desc: Borrar una carpeta y todo su contenido sin preguntar
+    tags: [borrar]
+  - cmd: >-
+      curl -sS -X POST -H "Content-Type: application/json" -d '{"a":1}' URL
+    desc: Enviar un POST con JSON
+    tags: [http, api, red]

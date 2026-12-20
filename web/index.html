@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cmdbook — agenda de comandos</title>
+  <meta name="description" content="Busca comandos de git, docker, linux, sql, kubectl y npm al instante. También en tu terminal.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span class="prompt">$</span> cmdbook</h1>
+      <p>Tu agenda de comandos. Búscalos aquí o, mejor, desde la terminal: <code>cmdbook git rebase</code></p>
+    </header>
+    <label class="sr-only" for="q">Buscar comando</label>
+    <input id="q" type="search" placeholder="git deshacer commit, docker logs, borrar…" autocomplete="off" autofocus>
+    <nav id="techs" aria-label="Filtrar por tecnología"></nav>
+    <p id="count" aria-live="polite"></p>
+    <ul id="results"></ul>
+    <footer>
+      <a href="https://github.com/whaixiao/cmdbook">GitHub</a> ·
+      <a href="https://github.com/whaixiao/cmdbook/releases/latest">Descargar CLI</a> ·
+      <a href="https://github.com/whaixiao/cmdbook/blob/main/CONTRIBUTING.md">Añadir comandos</a>
+    </footer>
+  </main>
+  <template id="row">
+    <li>
+      <div class="line"><code class="cmd"></code><button type="button" class="copy">Copiar</button></div>
+      <p class="desc"></p>
+      <p class="meta"></p>
+    </li>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>

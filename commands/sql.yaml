@@ -1,0 +1,29 @@
+tech: sql
+commands:
+  - cmd: SELECT * FROM tabla ORDER BY id DESC LIMIT 10;
+    desc: Ver las 10 últimas filas de una tabla
+    tags: [consultar]
+  - cmd: SELECT columna, COUNT(*) FROM tabla GROUP BY columna HAVING COUNT(*) > 1;
+    desc: Encontrar valores duplicados en una columna
+    tags: [duplicados, agrupar]
+  - cmd: EXPLAIN ANALYZE SELECT ...;
+    desc: Ver el plan de ejecución real y el tiempo de una consulta (PostgreSQL)
+    tags: [rendimiento, indices]
+  - cmd: CREATE INDEX idx_tabla_col ON tabla (columna);
+    desc: Crear un índice para acelerar búsquedas por una columna
+    tags: [indices, rendimiento]
+  - cmd: BEGIN; ... ROLLBACK;
+    desc: Probar cambios dentro de una transacción y deshacerlos
+    tags: [transacciones, deshacer]
+  - cmd: UPDATE tabla SET columna = valor WHERE id = 1;
+    desc: Modificar una fila concreta (nunca olvides el WHERE)
+    tags: [modificar]
+  - cmd: DELETE FROM tabla WHERE id = 1;
+    desc: Borrar una fila concreta
+    tags: [borrar]
+  - cmd: TRUNCATE TABLE tabla;
+    desc: Vaciar una tabla entera de golpe
+    tags: [borrar, vaciar]
+  - cmd: DROP TABLE tabla;
+    desc: Eliminar una tabla y todos sus datos
+    tags: [borrar]

@@ -1,0 +1,56 @@
+tech: git
+commands:
+  - cmd: git rebase -i HEAD~3
+    desc: Reescribir, unir o reordenar los últimos 3 commits
+    tags: [historial, squash, rebase]
+  - cmd: git rebase --continue
+    desc: Seguir con el rebase tras resolver conflictos
+    tags: [rebase, conflictos]
+  - cmd: git rebase --abort
+    desc: Cancelar el rebase y volver al estado anterior
+    tags: [rebase, deshacer]
+  - cmd: git reset --soft HEAD~1
+    desc: Deshacer el último commit manteniendo los cambios preparados
+    tags: [deshacer, commit]
+  - cmd: git reset --hard HEAD~1
+    desc: Borrar el último commit y sus cambios
+    tags: [deshacer, commit]
+  - cmd: git commit --amend --no-edit
+    desc: Añadir los cambios preparados al último commit sin cambiar el mensaje
+    tags: [commit, corregir]
+  - cmd: git push --force-with-lease
+    desc: Forzar push solo si nadie más ha subido cambios a la rama
+    tags: [push, rebase]
+  - cmd: git stash push -m "mensaje"
+    desc: Guardar cambios sin commitear con un nombre
+    tags: [stash, guardar]
+  - cmd: git stash pop
+    desc: Recuperar el último stash y quitarlo de la lista
+    tags: [stash]
+  - cmd: git switch -c nombre-rama
+    desc: Crear una rama nueva y cambiarse a ella
+    tags: [rama, branch]
+  - cmd: git branch -d nombre-rama
+    desc: Borrar una rama local ya fusionada
+    tags: [rama, branch, borrar]
+  - cmd: git log --oneline --graph --all
+    desc: Ver el historial de todas las ramas como grafo compacto
+    tags: [historial, log]
+  - cmd: git reflog
+    desc: Ver todo lo que ha apuntado HEAD, para recuperar commits perdidos
+    tags: [recuperar, historial]
+  - cmd: git cherry-pick <hash>
+    desc: Aplicar un commit concreto en la rama actual
+    tags: [commit, copiar]
+  - cmd: git restore --staged archivo
+    desc: Sacar un archivo del área de preparación sin perder cambios
+    tags: [deshacer, add]
+  - cmd: git clean -fd
+    desc: Borrar archivos y carpetas no rastreados
+    tags: [limpiar, borrar]
+  - cmd: git bisect start
+    desc: Buscar por bisección el commit que introdujo un bug
+    tags: [debug, buscar]
+  - cmd: git blame -L 10,20 archivo
+    desc: Ver quién cambió por última vez las líneas 10 a 20
+    tags: [autor, historial]

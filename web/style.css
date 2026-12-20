@@ -1,0 +1,27 @@
+:root { --bg:#0e1116; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#3fb950; --danger:#f85149; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 48px 20px; }
+h1 { font: 700 2.2rem ui-monospace, Menlo, Consolas, monospace; margin:0 0 4px; }
+.prompt { color: var(--accent); }
+header p { color: var(--muted); margin: 0 0 24px; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+#q { width:100%; padding:14px 16px; font-size:1.05rem; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; }
+#q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#techs { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+#techs button { background:none; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; font:inherit; font-size:.9rem; }
+#techs button[aria-pressed="true"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+#count { color:var(--muted); font-size:.9rem; }
+#results { list-style:none; padding:0; margin:0; }
+#results li { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px; }
+#results li.danger { border-left: 3px solid var(--danger); }
+.line { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; }
+.cmd { font-size:.98rem; word-break:break-all; }
+.desc { margin:6px 0 2px; }
+.meta { margin:0; color:var(--muted); font-size:.85rem; }
+.meta .warn { color: var(--danger); font-weight:600; }
+.copy { flex-shrink:0; background:none; border:1px solid var(--line); color:var(--text); border-radius:6px; padding:3px 10px; cursor:pointer; font:inherit; font-size:.85rem; }
+.copy:hover, .copy:focus-visible { border-color: var(--accent); }
+footer { margin-top:40px; color:var(--muted); font-size:.9rem; }
+footer a { color: var(--text); }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }

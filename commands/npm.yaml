@@ -1,0 +1,23 @@
+tech: npm
+commands:
+  - cmd: npm ci
+    desc: Instalación limpia y exacta desde package-lock.json (ideal en CI)
+    tags: [instalar]
+  - cmd: npm install -D paquete
+    desc: Instalar un paquete como dependencia de desarrollo
+    tags: [instalar, dependencias]
+  - cmd: npm outdated
+    desc: Ver qué dependencias tienen versiones más nuevas
+    tags: [dependencias, actualizar]
+  - cmd: npm audit fix
+    desc: Arreglar vulnerabilidades conocidas actualizando dependencias compatibles
+    tags: [seguridad]
+  - cmd: npm ls paquete
+    desc: Ver qué dependencias traen un paquete concreto
+    tags: [dependencias, arbol]
+  - cmd: npm run
+    desc: Listar los scripts disponibles en package.json
+    tags: [scripts]
+  - cmd: npx npm-check-updates -u
+    desc: Subir todas las versiones de package.json a la última
+    tags: [actualizar, dependencias]

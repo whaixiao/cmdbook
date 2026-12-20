@@ -1,0 +1,32 @@
+tech: docker
+commands:
+  - cmd: docker ps -a
+    desc: Listar todos los contenedores, también los parados
+    tags: [listar, contenedores]
+  - cmd: docker exec -it <contenedor> sh
+    desc: Abrir una shell dentro de un contenedor en marcha
+    tags: [shell, entrar]
+  - cmd: docker logs -f --tail 100 <contenedor>
+    desc: Seguir los logs de un contenedor desde las últimas 100 líneas
+    tags: [logs]
+  - cmd: docker build -t nombre:tag .
+    desc: Construir una imagen desde el Dockerfile del directorio actual
+    tags: [imagen, build]
+  - cmd: docker run --rm -it -p 8080:80 nombre:tag
+    desc: Ejecutar una imagen publicando el puerto 80 en el 8080 y borrarla al salir
+    tags: [ejecutar, puertos]
+  - cmd: docker compose up -d --build
+    desc: Reconstruir y levantar los servicios de compose en segundo plano
+    tags: [compose, levantar]
+  - cmd: docker compose down -v
+    desc: Parar los servicios de compose y borrar sus volúmenes
+    tags: [compose, borrar, volumenes]
+  - cmd: docker system df
+    desc: Ver cuánto espacio ocupan imágenes, contenedores y volúmenes
+    tags: [espacio, disco]
+  - cmd: docker system prune -a
+    desc: Borrar todo lo que no esté en uso (imágenes, contenedores, redes)
+    tags: [limpiar, borrar, espacio]
+  - cmd: docker volume prune
+    desc: Borrar los volúmenes que no usa ningún contenedor
+    tags: [limpiar, volumenes]

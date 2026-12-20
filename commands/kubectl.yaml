@@ -1,0 +1,29 @@
+tech: kubectl
+commands:
+  - cmd: kubectl get pods -A
+    desc: Listar los pods de todos los namespaces
+    tags: [pods, listar]
+  - cmd: kubectl describe pod <pod>
+    desc: Ver el detalle y los eventos de un pod
+    tags: [pods, debug]
+  - cmd: kubectl logs -f <pod> -c <contenedor>
+    desc: Seguir los logs de un contenedor de un pod
+    tags: [logs]
+  - cmd: kubectl exec -it <pod> -- sh
+    desc: Abrir una shell dentro de un pod
+    tags: [shell, entrar]
+  - cmd: kubectl port-forward svc/<servicio> 8080:80
+    desc: Acceder en local al puerto 80 de un servicio
+    tags: [puertos, red]
+  - cmd: kubectl rollout restart deployment/<nombre>
+    desc: Reiniciar todos los pods de un deployment
+    tags: [deploy, reiniciar]
+  - cmd: kubectl rollout undo deployment/<nombre>
+    desc: Volver a la versión anterior de un deployment
+    tags: [deploy, deshacer]
+  - cmd: kubectl config use-context <contexto>
+    desc: Cambiar de clúster o contexto
+    tags: [contexto, cluster]
+  - cmd: kubectl delete pod <pod>
+    desc: Borrar un pod (su controlador creará otro)
+    tags: [borrar, pods]
