@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/whaixiao/cmdbook)](https://github.com/whaixiao/cmdbook/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Tu agenda de comandos, en la terminal.** Busca al instante ese comando de git, docker, linux, sql, kubectl o npm que nunca recuerdas, cópialo al portapapeles y sigue trabajando. Funciona sin conexión, es un solo binario y aprende de lo que más usas.
+**Tu agenda de comandos, en la terminal.** Busca al instante ese comando de git, docker, linux, sql, mongodb, react, java, python, kubectl o npm que nunca recuerdas, cópialo al portapapeles y sigue trabajando. Funciona sin conexión, es un solo binario y aprende de lo que más usas.
 
 ```console
 $ cmdbook git deshacer

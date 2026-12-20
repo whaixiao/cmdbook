@@ -90,6 +90,10 @@ var dangerRe = regexp.MustCompile(`(?i)` + strings.Join([]string{
 	`\bchmod\s+-R\s+777\b`,
 	`\b(system|volume|image|container)\s+prune\b`,
 	`\bkubectl\s+delete\b`,
+	`\.drop(Database)?\(`,
+	`\.delete(One|Many)\(`,
+	`\bupdateMany\(\s*\{\s*\}`,
+	`\bmongorestore\b.*--drop\b`,
 	`\bcompose\s+down\b.*\s-v\b`,
 	`\bterraform\s+destroy\b`,
 }, "|"))

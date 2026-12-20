@@ -1,0 +1,45 @@
+tech: react
+commands:
+  - cmd: npm create vite@latest mi-app -- --template react
+    desc: Crear un proyecto React nuevo con Vite
+    tags: [crear, proyecto, vite]
+  - cmd: npm create vite@latest mi-app -- --template react-ts
+    desc: Crear un proyecto React con TypeScript y Vite
+    tags: [crear, proyecto, vite, typescript]
+  - cmd: npm run dev
+    desc: Arrancar el servidor de desarrollo con recarga en caliente
+    tags: [arrancar, desarrollo, vite]
+  - cmd: npm run dev -- --host
+    desc: Arrancar el servidor de desarrollo accesible desde el móvil u otros equipos de la red
+    tags: [arrancar, red, movil, vite]
+  - cmd: npm run build
+    desc: Generar la versión de producción en dist/
+    tags: [build, produccion, compilar]
+  - cmd: npm run preview
+    desc: Servir en local la build de producción para probarla
+    tags: [build, probar, vite]
+  - cmd: npm install react-router-dom
+    desc: Instalar React Router para tener varias páginas
+    tags: [rutas, router, instalar]
+  - cmd: npm install @tanstack/react-query
+    desc: Instalar TanStack Query para pedir y cachear datos de una API
+    tags: [api, datos, fetch, instalar]
+  - cmd: npm install -D tailwindcss @tailwindcss/vite
+    desc: Instalar Tailwind CSS v4 en un proyecto Vite
+    tags: [estilos, css, tailwind, instalar]
+  - cmd: npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom
+    desc: Instalar Vitest y Testing Library para testear componentes
+    tags: [tests, testing, instalar]
+  - cmd: npx vitest
+    desc: Ejecutar los tests en modo watch
+    tags: [tests, testing]
+  - cmd: npx eslint . --fix
+    desc: Revisar el código y arreglar automáticamente lo que se pueda
+    tags: [lint, calidad]
+  - cmd: npx prettier --write .
+    desc: Formatear todo el proyecto con Prettier
+    tags: [formato, calidad]
+  - cmd: VITE_API_URL=http://localhost:8000 npm run dev
+    desc: Arrancar con una variable de entorno (se lee con import.meta.env.VITE_API_URL)
+    tags: [entorno, env, variables]
+    note: Solo las variables que empiezan por VITE_ llegan al navegador. En Windows mejor ponerlas en .env.local
