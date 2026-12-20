@@ -1,0 +1,54 @@
+tech: spring-boot
+commands:
+  - cmd: curl https://start.spring.io/starter.zip -d dependencies=web,data-jpa,postgresql,validation -d javaVersion=21 -d type=maven-project -o demo.zip
+    desc: Crear un proyecto Spring Boot nuevo desde la terminal (Spring Initializr)
+    tags: [crear, proyecto, initializr]
+  - cmd: ./mvnw spring-boot:run
+    desc: Arrancar la aplicación con el wrapper de Maven
+    tags: [arrancar, maven]
+  - cmd: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+    desc: Arrancar con un perfil concreto (application-dev.properties)
+    tags: [arrancar, perfiles, maven]
+  - cmd: ./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
+    desc: Arrancar en otro puerto con Maven
+    tags: [arrancar, puertos, maven]
+  - cmd: ./gradlew bootRun --args='--spring.profiles.active=dev'
+    desc: Arrancar con un perfil concreto usando Gradle
+    tags: [arrancar, perfiles, gradle]
+  - cmd: ./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+    desc: Arrancar con depuración remota en el puerto 5005 para conectar el IDE
+    tags: [debug, depurar, maven]
+  - cmd: ./mvnw clean package && java -jar target/*.jar
+    desc: Generar el .jar ejecutable y arrancarlo
+    tags: [build, jar, produccion]
+  - cmd: ./gradlew bootJar
+    desc: Generar el .jar ejecutable con Gradle
+    tags: [build, jar, gradle]
+  - cmd: ./mvnw spring-boot:build-image
+    desc: Crear una imagen Docker de la app sin escribir Dockerfile
+    tags: [docker, imagen, build]
+  - cmd: SERVER_PORT=8081 SPRING_PROFILES_ACTIVE=prod java -jar app.jar
+    desc: Cambiar propiedades con variables de entorno al arrancar
+    tags: [configurar, entorno, perfiles, puertos]
+  - cmd: java -jar app.jar --debug
+    desc: Ver el informe de autoconfiguración (qué se activa y por qué)
+    tags: [debug, autoconfiguracion]
+  - cmd: curl localhost:8080/actuator/health
+    desc: Comprobar el estado de la app (necesita spring-boot-starter-actuator)
+    tags: [actuator, salud, monitorizar]
+  - cmd: curl localhost:8080/actuator/mappings
+    desc: Listar todos los endpoints de la app
+    tags: [actuator, endpoints, rutas]
+    note: Expónlo con management.endpoints.web.exposure.include=health,mappings
+  - cmd: ./mvnw test -Dtest=UsuarioControllerTest
+    desc: Ejecutar solo una clase de tests
+    tags: [tests, maven]
+  - cmd: logging.level.org.hibernate.SQL=DEBUG
+    desc: Ver en el log el SQL que genera JPA/Hibernate (en application.properties)
+    tags: [jpa, sql, logs, debug, properties]
+  - cmd: spring.jpa.hibernate.ddl-auto=update
+    desc: Crear o actualizar las tablas a partir de las entidades (solo en desarrollo)
+    tags: [jpa, base de datos, tablas, properties]
+  - cmd: spring.datasource.url=jdbc:postgresql://localhost:5432/mibd
+    desc: Configurar la conexión a PostgreSQL (en application.properties)
+    tags: [base de datos, postgres, conexion, properties]
