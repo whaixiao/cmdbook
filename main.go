@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"text/tabwriter"
@@ -52,7 +53,7 @@ func run(args []string) error {
 		case "export":
 			return cmdExport()
 		case "version", "--version":
-			fmt.Println("cmdbook", version)
+			fmt.Println("cmdbook", appVersion())
 			return nil
 		case "help", "-h", "--help":
 			fmt.Print(usageText)
@@ -228,4 +229,15 @@ func cmdUpdate() error {
 	}
 	fmt.Printf("✓ Catálogo actualizado: %d comandos\n", len(cs))
 	return nil
+}
+
+// appVersion prefers the release ldflags value, then the module version `go install pkg@vX` records.
+func appVersion() string {
+	if version != "dev" {
+		return version
+	}
+	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+		return strings.TrimPrefix(bi.Main.Version, "v")
+	}
+	return version
 }
