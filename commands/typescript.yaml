@@ -1,0 +1,45 @@
+tech: typescript
+commands:
+  - cmd: npm install -D typescript
+    desc: Añadir TypeScript al proyecto
+    tags: [instalar, tsc]
+  - cmd: npx tsc --init
+    desc: Crear un tsconfig.json con la configuración por defecto
+    tags: [configurar, tsconfig, crear]
+  - cmd: npx tsc
+    desc: Compilar el proyecto según tsconfig.json
+    tags: [compilar, build, tsc]
+  - cmd: npx tsc --noEmit
+    desc: Comprobar los tipos sin generar archivos (ideal en CI)
+    tags: [tipos, comprobar, ci, tsc]
+  - cmd: npx tsc --watch
+    desc: Recompilar automáticamente al guardar
+    tags: [compilar, watch, tsc]
+  - cmd: npx tsc -p tsconfig.build.json
+    desc: Compilar con un tsconfig distinto del de por defecto
+    tags: [compilar, tsconfig, tsc]
+  - cmd: npx tsc --showConfig
+    desc: Ver la configuración final, con extends y valores por defecto resueltos
+    tags: [tsconfig, debug, configurar]
+  - cmd: npx tsc --declaration --emitDeclarationOnly
+    desc: Generar solo los archivos de tipos .d.ts de una librería
+    tags: [tipos, libreria, dts]
+  - cmd: npx tsx src/index.ts
+    desc: Ejecutar un archivo .ts directamente sin compilarlo antes
+    tags: [ejecutar, tsx, script]
+  - cmd: npx tsx watch src/index.ts
+    desc: Ejecutar un .ts y reiniciarlo al guardar cambios
+    tags: [ejecutar, tsx, watch, desarrollo]
+  - cmd: node archivo.ts
+    desc: Ejecutar un .ts con Node 23.6+ (borra los tipos, no los comprueba)
+    tags: [ejecutar, node]
+    note: No admite enums ni namespaces; para eso usa tsx
+  - cmd: npm install -D @types/node
+    desc: Instalar los tipos de Node.js (process, fs, path...)
+    tags: [tipos, instalar, node]
+  - cmd: npm install -D eslint typescript-eslint
+    desc: Instalar ESLint con soporte para TypeScript
+    tags: [lint, calidad, instalar]
+  - cmd: npm create vite@latest mi-app -- --template vanilla-ts
+    desc: Crear un proyecto web con TypeScript y Vite, sin framework
+    tags: [crear, proyecto, vite]
